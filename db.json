@@ -1,0 +1,734 @@
+{
+  "vendors": {
+    "PAN_VERIFICATION": {
+      "capability": "PAN_VERIFICATION",
+      "strategy": "priority",
+      "vendors": [
+        {
+          "name": "VendorA",
+          "weight": 70,
+          "costPerRequest": 1.5,
+          "timeoutMs": 2000,
+          "rateLimitPerMinute": 100,
+          "priority": 1,
+          "supportedFeatures": [
+            "name_match",
+            "aadhaar_mask"
+          ],
+          "isActive": true
+        },
+        {
+          "name": "VendorB",
+          "weight": 30,
+          "costPerRequest": 1.2,
+          "timeoutMs": 3000,
+          "rateLimitPerMinute": 50,
+          "priority": 2,
+          "supportedFeatures": [
+            "name_match"
+          ],
+          "isActive": true
+        },
+        {
+          "name": "VendorC",
+          "weight": 0,
+          "costPerRequest": 2,
+          "timeoutMs": 1500,
+          "rateLimitPerMinute": 200,
+          "priority": 3,
+          "supportedFeatures": [
+            "name_match",
+            "aadhaar_mask",
+            "realtime_ocr"
+          ],
+          "isActive": true
+        }
+      ]
+    },
+    "CAPABILITY": {
+      "capability": "CAPABILITY",
+      "strategy": "weighted",
+      "vendors": [
+        {
+          "name": "VendorA",
+          "weight": 70,
+          "costPerRequest": 1.5,
+          "timeoutMs": 2000,
+          "rateLimitPerMinute": 100,
+          "priority": 1,
+          "supportedFeatures": [
+            "name_match",
+            "aadhaar_mask"
+          ],
+          "isActive": true
+        },
+        {
+          "name": "VendorB",
+          "weight": 30,
+          "costPerRequest": 1.2,
+          "timeoutMs": 3000,
+          "rateLimitPerMinute": 50,
+          "priority": 2,
+          "supportedFeatures": [
+            "name_match"
+          ],
+          "isActive": true
+        }
+      ]
+    },
+    "SMS_GATEWAY": {
+      "capability": "SMS_GATEWAY",
+      "strategy": "priority",
+      "vendors": [
+        {
+          "name": "Twilio",
+          "weight": 0,
+          "costPerRequest": 0.05,
+          "timeoutMs": 1500,
+          "rateLimitPerMinute": 100,
+          "priority": 1,
+          "supportedFeatures": [
+            "otp",
+            "promotional"
+          ],
+          "isActive": true
+        },
+        {
+          "name": "Plivo",
+          "weight": 0,
+          "costPerRequest": 0.03,
+          "timeoutMs": 2000,
+          "rateLimitPerMinute": 50,
+          "priority": 2,
+          "supportedFeatures": [
+            "otp"
+          ],
+          "isActive": true
+        }
+      ]
+    },
+    "PAYMENT_PROCESSING": {
+      "capability": "PAYMENT_PROCESSING",
+      "strategy": "lowest_cost",
+      "vendors": [
+        {
+          "name": "Stripe",
+          "weight": 0,
+          "costPerRequest": 2.5,
+          "timeoutMs": 3000,
+          "rateLimitPerMinute": 500,
+          "priority": 1,
+          "supportedFeatures": [
+            "credit_card",
+            "upi"
+          ],
+          "isActive": true
+        },
+        {
+          "name": "Razorpay",
+          "weight": 0,
+          "costPerRequest": 1.2,
+          "timeoutMs": 3000,
+          "rateLimitPerMinute": 500,
+          "priority": 2,
+          "supportedFeatures": [
+            "credit_card",
+            "upi",
+            "netbanking"
+          ],
+          "isActive": true
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "VENDORA_PAN_VERIFICATION": {
+      "vendorName": "VendorA",
+      "capability": "PAN_VERIFICATION",
+      "totalRequests": 3,
+      "successfulRequests": 1,
+      "failedRequests": 2,
+      "rollingLatencies": [
+        300,
+        2514,
+        279
+      ],
+      "rollingSuccesses": [
+        true,
+        false,
+        false
+      ],
+      "requestTimestamps": [
+        1783209531179,
+        1783209533704,
+        1783209539930
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "OPEN",
+      "consecutiveFailures": 2,
+      "lastStateChangeTime": 1783210278854,
+      "isAvailable": false,
+      "lastRequestTime": 1783209539930
+    },
+    "VENDORB_PAN_VERIFICATION": {
+      "vendorName": "VendorB",
+      "capability": "PAN_VERIFICATION",
+      "totalRequests": 9,
+      "successfulRequests": 7,
+      "failedRequests": 2,
+      "rollingLatencies": [
+        791,
+        793,
+        823,
+        772,
+        856,
+        845,
+        851,
+        796,
+        757
+      ],
+      "rollingSuccesses": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "requestTimestamps": [
+        1783222757477
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "CLOSED",
+      "consecutiveFailures": 0,
+      "lastStateChangeTime": 1783209530868,
+      "isAvailable": true,
+      "lastRequestTime": 1783222757477
+    },
+    "VENDORC_PAN_VERIFICATION": {
+      "vendorName": "VendorC",
+      "capability": "PAN_VERIFICATION",
+      "totalRequests": 2,
+      "successfulRequests": 0,
+      "failedRequests": 2,
+      "rollingLatencies": [
+        120,
+        134
+      ],
+      "rollingSuccesses": [
+        false,
+        false
+      ],
+      "requestTimestamps": [
+        1783209538793,
+        1783209540069
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "CLOSED",
+      "consecutiveFailures": 2,
+      "lastStateChangeTime": 1783209530868,
+      "isAvailable": true,
+      "lastRequestTime": 1783209540069
+    },
+    "TWILIO_SMS_GATEWAY": {
+      "vendorName": "Twilio",
+      "capability": "SMS_GATEWAY",
+      "totalRequests": 3,
+      "successfulRequests": 3,
+      "failedRequests": 0,
+      "rollingLatencies": [
+        393,
+        370,
+        391
+      ],
+      "rollingSuccesses": [
+        true,
+        true,
+        true
+      ],
+      "requestTimestamps": [
+        1783218041350
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "CLOSED",
+      "consecutiveFailures": 0,
+      "lastStateChangeTime": 1783211050347,
+      "isAvailable": true,
+      "lastRequestTime": 1783218041350
+    },
+    "PLIVO_SMS_GATEWAY": {
+      "vendorName": "Plivo",
+      "capability": "SMS_GATEWAY",
+      "totalRequests": 0,
+      "successfulRequests": 0,
+      "failedRequests": 0,
+      "rollingLatencies": [],
+      "rollingSuccesses": [],
+      "requestTimestamps": [],
+      "activeConcurrentRequests": 0,
+      "circuitState": "CLOSED",
+      "consecutiveFailures": 0,
+      "lastStateChangeTime": 1783211050347
+    },
+    "STRIPE_PAYMENT_PROCESSING": {
+      "vendorName": "Stripe",
+      "capability": "PAYMENT_PROCESSING",
+      "totalRequests": 2,
+      "successfulRequests": 2,
+      "failedRequests": 0,
+      "rollingLatencies": [
+        383,
+        382
+      ],
+      "rollingSuccesses": [
+        true,
+        true
+      ],
+      "requestTimestamps": [
+        1783222828050
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "CLOSED",
+      "consecutiveFailures": 0,
+      "lastStateChangeTime": 1783217829987,
+      "isAvailable": true,
+      "lastRequestTime": 1783222828050
+    },
+    "RAZORPAY_PAYMENT_PROCESSING": {
+      "vendorName": "Razorpay",
+      "capability": "PAYMENT_PROCESSING",
+      "totalRequests": 1,
+      "successfulRequests": 1,
+      "failedRequests": 0,
+      "rollingLatencies": [
+        405
+      ],
+      "rollingSuccesses": [
+        true
+      ],
+      "requestTimestamps": [
+        1783217830429
+      ],
+      "activeConcurrentRequests": 0,
+      "circuitState": "OPEN",
+      "consecutiveFailures": 0,
+      "lastStateChangeTime": 1783217937000,
+      "isAvailable": false,
+      "lastRequestTime": 1783217830429
+    }
+  },
+  "routingLogs": [
+    {
+      "id": "d6778e7f-0f42-4119-9550-8b82c2b4f258",
+      "timestamp": "2026-07-04T23:58:51.183Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "pan": "ABCDE1234F",
+        "name": "Rahul Sharma"
+      },
+      "clientRequirements": {
+        "maxLatencyMs": 2000
+      },
+      "strategyUsed": "weighted",
+      "selectedVendor": "VendorA",
+      "attempts": [
+        {
+          "vendorName": "VendorA",
+          "success": true,
+          "latencyMs": 300,
+          "cost": 1.5
+        }
+      ],
+      "routingReason": "VendorA selected as primary vendor based on 'weighted' strategy.",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.5,
+      "totalLatencyMs": 314
+    },
+    {
+      "id": "b0b18c26-e05d-42cf-87c7-ebca94cbc858",
+      "timestamp": "2026-07-04T23:58:54.502Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "pan": "ABCDE1234F",
+        "name": "Rahul Sharma",
+        "mockDelayMs": 2500,
+        "mockVendorTrigger": "VendorA"
+      },
+      "clientRequirements": {
+        "maxLatencyMs": 4000
+      },
+      "strategyUsed": "weighted",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorA",
+          "success": false,
+          "latencyMs": 2514,
+          "cost": 0,
+          "error": "Gateway Timeout: VendorA failed to respond within 2000ms"
+        },
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 791,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA failed during call: Gateway Timeout: VendorA failed to respond within 2000ms",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 3314
+    },
+    {
+      "id": "a53edca7-ba56-49d2-ba70-1a98165bade8",
+      "timestamp": "2026-07-04T23:58:55.317Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "mockFail": true,
+        "mockVendorTrigger": "VendorA"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 793,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 1)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 801
+    },
+    {
+      "id": "d9d5b971-8332-4a60-abca-91f301b4e746",
+      "timestamp": "2026-07-04T23:58:56.150Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "mockFail": true,
+        "mockVendorTrigger": "VendorA"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 823,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 1)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 828
+    },
+    {
+      "id": "18af0926-cc69-49b2-9416-20712dfde85d",
+      "timestamp": "2026-07-04T23:58:56.945Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "mockFail": true,
+        "mockVendorTrigger": "VendorA"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 772,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 1)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 785
+    },
+    {
+      "id": "86cbd62b-5325-44cc-aadd-9b1ccce22fc3",
+      "timestamp": "2026-07-04T23:58:57.815Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "pan": "ABCDE1234F",
+        "name": "Rahul Sharma"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 856,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 1)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 860
+    },
+    {
+      "id": "a642763b-c0b1-4d6a-95fe-69c7d7b41c5a",
+      "timestamp": "2026-07-04T23:59:00.072Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "mockFail": true
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "NONE",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": false,
+          "latencyMs": 845,
+          "cost": 0,
+          "error": "Network Error"
+        },
+        {
+          "vendorName": "VendorC",
+          "success": false,
+          "latencyMs": 120,
+          "cost": 0,
+          "error": "Network Error"
+        },
+        {
+          "vendorName": "VendorB",
+          "success": false,
+          "latencyMs": 851,
+          "cost": 0,
+          "error": "Emergency Attempt Failed: Network Error"
+        },
+        {
+          "vendorName": "VendorA",
+          "success": false,
+          "latencyMs": 279,
+          "cost": 0,
+          "error": "Emergency Attempt Failed: Network Error"
+        },
+        {
+          "vendorName": "VendorC",
+          "success": false,
+          "latencyMs": 134,
+          "cost": 0,
+          "error": "Emergency Attempt Failed: Network Error"
+        }
+      ],
+      "routingReason": "Failed to route capability PAN_VERIFICATION. Tried all vendors.",
+      "finalStatus": "FAILED",
+      "totalCost": 0,
+      "totalLatencyMs": 2250
+    },
+    {
+      "id": "15e7cc6a-15e9-4ac9-9e6e-57bb7c9c8502",
+      "timestamp": "2026-07-05T00:09:39.684Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "pan": "ABCDE1234F",
+        "name": "Rahul Sharma"
+      },
+      "clientRequirements": {
+        "maxLatencyMs": 2000,
+        "preferLowCost": true
+      },
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 796,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 2)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 884
+    },
+    {
+      "id": "a2fa5634-c73d-455c-85d1-521e1f53b126",
+      "timestamp": "2026-07-05T00:24:10.780Z",
+      "capability": "SMS_GATEWAY",
+      "clientPayload": {
+        "message": "Your OTP is 1234"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "Twilio",
+      "attempts": [
+        {
+          "vendorName": "Twilio",
+          "success": true,
+          "latencyMs": 393,
+          "cost": 0.05
+        }
+      ],
+      "routingReason": "Twilio selected as primary vendor based on 'priority' strategy.",
+      "finalStatus": "SUCCESS",
+      "totalCost": 0.05,
+      "totalLatencyMs": 432
+    },
+    {
+      "id": "b6db7691-bae5-40c0-a821-b5f7708fe35f",
+      "timestamp": "2026-07-05T02:16:51.269Z",
+      "capability": "SMS_GATEWAY",
+      "clientPayload": {
+        "message": "Your OTP is 1234",
+        "phone": "+1234567890"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "priority",
+      "selectedVendor": "Twilio",
+      "attempts": [
+        {
+          "vendorName": "Twilio",
+          "success": true,
+          "latencyMs": 370,
+          "cost": 0.05
+        }
+      ],
+      "routingReason": "Twilio selected as primary vendor based on 'priority' strategy.",
+      "finalStatus": "SUCCESS",
+      "totalCost": 0.05,
+      "totalLatencyMs": 380
+    },
+    {
+      "id": "90701e91-1846-4b5b-b0d6-e774df2c7416",
+      "timestamp": "2026-07-05T02:17:10.433Z",
+      "capability": "PAYMENT_PROCESSING",
+      "clientPayload": {
+        "amount": 1500,
+        "currency": "INR"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "lowest_cost",
+      "selectedVendor": "Razorpay",
+      "attempts": [
+        {
+          "vendorName": "Razorpay",
+          "success": true,
+          "latencyMs": 405,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "Razorpay selected as primary vendor based on 'lowest_cost' strategy.",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 447
+    },
+    {
+      "id": "b73a9563-0bae-42c4-9e76-e2e2aa049236",
+      "timestamp": "2026-07-05T02:19:42.306Z",
+      "capability": "PAYMENT_PROCESSING",
+      "clientPayload": {
+        "amount": 1500,
+        "currency": "INR"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "lowest_cost",
+      "selectedVendor": "Stripe",
+      "attempts": [
+        {
+          "vendorName": "Stripe",
+          "success": true,
+          "latencyMs": 383,
+          "cost": 2.5
+        }
+      ],
+      "routingReason": "Stripe selected. Fallback occurred because: Razorpay skipped: Circuit breaker is OPEN (failures: 0)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 2.5,
+      "totalLatencyMs": 390
+    },
+    {
+      "id": "8eec6891-d3ba-475f-8bc3-613b14e98cee",
+      "timestamp": "2026-07-05T02:20:41.353Z",
+      "capability": "SMS_GATEWAY",
+      "clientPayload": {
+        "message": "Buy 1 Get 1 Free!"
+      },
+      "clientRequirements": {
+        "requiredFeatures": [
+          "promotional"
+        ]
+      },
+      "strategyUsed": "priority",
+      "selectedVendor": "Twilio",
+      "attempts": [
+        {
+          "vendorName": "Twilio",
+          "success": true,
+          "latencyMs": 391,
+          "cost": 0.05
+        }
+      ],
+      "routingReason": "Twilio selected as primary vendor based on 'priority' strategy.",
+      "finalStatus": "SUCCESS",
+      "totalCost": 0.05,
+      "totalLatencyMs": 399
+    },
+    {
+      "id": "5303c34b-7c91-4584-8d70-4f102736b053",
+      "timestamp": "2026-07-05T03:39:17.488Z",
+      "capability": "PAN_VERIFICATION",
+      "clientPayload": {
+        "pan": "ABCDE1234F",
+        "name": "Rahul Sharma"
+      },
+      "clientRequirements": {
+        "maxLatencyMs": 2000,
+        "preferLowCost": true
+      },
+      "strategyUsed": "priority",
+      "selectedVendor": "VendorB",
+      "attempts": [
+        {
+          "vendorName": "VendorB",
+          "success": true,
+          "latencyMs": 757,
+          "cost": 1.2
+        }
+      ],
+      "routingReason": "VendorB selected. Fallback occurred because: VendorA skipped: Circuit breaker is OPEN (failures: 2)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 1.2,
+      "totalLatencyMs": 799
+    },
+    {
+      "id": "cb2f900a-d485-44ee-b01a-fc5391c71d13",
+      "timestamp": "2026-07-05T03:40:28.053Z",
+      "capability": "PAYMENT_PROCESSING",
+      "clientPayload": {
+        "amount": 1500,
+        "currency": "INR"
+      },
+      "clientRequirements": {},
+      "strategyUsed": "lowest_cost",
+      "selectedVendor": "Stripe",
+      "attempts": [
+        {
+          "vendorName": "Stripe",
+          "success": true,
+          "latencyMs": 382,
+          "cost": 2.5
+        }
+      ],
+      "routingReason": "Stripe selected. Fallback occurred because: Razorpay skipped: Circuit breaker is OPEN (failures: 0)",
+      "finalStatus": "SUCCESS",
+      "totalCost": 2.5,
+      "totalLatencyMs": 390
+    }
+  ]
+}
